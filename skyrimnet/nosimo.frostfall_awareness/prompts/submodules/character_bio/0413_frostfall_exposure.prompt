@@ -8,7 +8,7 @@
      Player debuffs: 2 -10% regen, 3 -25% regen and -10 skills, 4 -50% / -30 / slowed, 5 -75% regen.
    - Wet levels: 0 dry, 1 damp, 2 wet, 3 drenched.
    - Air (_Frost_CurrentTemperature, the player's area) feeds the NPC estimate only; the air itself is told to
-     everyone by 0201_frostfall_air (system_head), so NPCs another mod tracks still get it.
+     everyone by 0140_frostfall_air (user_final_instructions), so NPCs another mod tracks still get it.
    - _Frost_NearFire / _Frost_IsTakingShelter / FrostfallRunning: 1 no, 2 yes (Frostfall's 1/2 convention).
      Frostfall refreshes them on its own tick, so they can lag a few seconds.
    Player warmth split: _Frost_AttributeWarmth = clothing + Foxskin/Wolfskin/Bearskin spell + torch 25
@@ -31,6 +31,11 @@
      Freezing to Death): Frostfall's exposure builds over time and the estimate does not.
      Examples at shift 0: an ordinary-dressed Nord is chilled in bone-chilling air and very cold in a
      frigid blizzard; anyone in a revealing outfit is chilled by cool rain. Lower the shift to quiet NPCs down.
+   - Warm clothing: any worn item tagged FFA_WarmClothing (1 step) or FFA_VeryWarmClothing (2 steps), usually by
+     the optional Warm Clothing KID file, holds the cold off by that many steps; the warmest item counts. The
+     steps are already in frostfall_npc_cold_shift; frostfall_clothing_warmth and frostfall_warm_clothing give the
+     steps and the item's name. The item is named while the player is Chilly or worse and it is warming the
+     NPC, also when it alone keeps them from feeling the cold.
    - Vampires and the undead are skipped when their settings say so (DLL decorator frostfall_cold_immune).
    - NPCs outdoors only; SkyrimNet builds payloads just for NPCs in its range, so no distance check.
      Children are skipped. Creatures are skipped by requiring a body garment or A.N.D. exposure
@@ -44,6 +49,7 @@
 {% set fe_is_player = is_player(actorUUID) %}
 {% set fe_temp = get_global_value("_Frost_CurrentTemperature") %}
 {% set fe_show = false %}
+{% set fe_warm_item = "" %}
 
 {# A.N.D. (when installed): a revealing outfit leaves the body bare to the cold, for the player and NPCs alike #}
 {# Factions are only looked up when A.N.D. is installed #}
@@ -195,6 +201,11 @@
         {% if fe_level > fe_cap %}{% set fe_level = fe_cap %}{% endif %}
     {% endif %}
     {% set fe_show = fe_level >= 2 %}
+    {# Warm clothing: named while it holds off cold the NPC would otherwise feel (its steps are in fe_score) #}
+    {% set fe_warm_steps = to_number(frostfall_clothing_warmth(actorUUID)) %}
+    {% if fe_warm_steps > 0 and (fe_dressed or fe_skimpy) and fe_air > 0 and fe_score + fe_warm_steps >= 1 and get_global_value("_Frost_ExposureLevel") >= 2 %}
+        {% set fe_warm_item = frostfall_warm_clothing(actorUUID) %}
+    {% endif %}
 {% endif %}
 
 {# --- Output --- #}
@@ -232,6 +243,9 @@
 {% else %}
 - Clothing: warm, but not enough for these conditions{% if fe_coverage < 80 %}; little protection from wind and wet{% endif %}.
 {% endif %}
+{% if fe_warm_item != "" %}
+- Warm clothing: {{ fe_poss }} {{ fe_warm_item }} holds off some of the cold.
+{% endif %}
 {% if fe_spell >= 75 %}
 - Magical warmth: a powerful warming spell holds much of the cold at bay.
 {% else if fe_spell >= 40 %}
@@ -261,6 +275,9 @@
 {% if fe_fb_body %}
 - Frostbite (body): deep cold injury; recovery of health, stamina and magicka slowed.
 {% endif %}
+{% else if fe_warm_item != "" %}
+### Cold Exposure
+- Warm clothing: {{ fe_poss }} {{ fe_warm_item }} keeps {{ fe_actor.objectivePronoun }} warm against the cold.
 {% endif %}
 {% endif %}
 {% endif %}

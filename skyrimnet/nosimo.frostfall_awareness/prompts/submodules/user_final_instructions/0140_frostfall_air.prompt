@@ -1,5 +1,6 @@
-{# 0201 - Frostfall Air: the air temperature where the player is, from Frostfall, for everyone in the scene #}
-{# Follows 0200 (scene context, which carries the weather). Always present while Frostfall runs: a short line
+{# 0140 - Frostfall Air: the air temperature where the player is, from Frostfall, for everyone in the scene #}
+{# In user_final_instructions because the air changes in play: from SkyrimNet 1.5 on, system_head is cached ahead
+   of the event history. This folder prints after the history in older versions too. Always present while Frostfall runs: a short line
    NPCs can make small talk about, and the air reference for NPCs whose own cold another mod (SeverActions'
    survival) describes. Frostfall's Weathersense tiers, worded without the sun (it can be hot under cloud):
    >= 18 hot, 15-17 warm, 11-14 pleasant, 10 temperate, 6-9 cool, 1-5 chilly, -4..0 cold, -9..-5 biting cold,
@@ -20,7 +21,7 @@
 {% else if fa_temp >= -14 %}{% set fa_air = "bone-chilling" %}
 {% else %}{% set fa_air = "frigid and deadly" %}
 {% endif %}
-{# Its own heading: 0200 ends with Recent Events, and an unheaded line would read as one of them. #}
+{# Its own heading: an unheaded line would read as part of the section above it. #}
 ## Air Temperature
 The air is {{ fa_air }}.
 {% endif %}

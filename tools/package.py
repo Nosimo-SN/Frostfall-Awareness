@@ -7,6 +7,7 @@ Writes build/dist/Frostfall_Awareness-<version>.zip:
   fomod/info.xml, fomod/ModuleConfig.xml
   core/SKSE/Plugins/...          (DLL, licence files, SkyrimNet plugin)   - required
   cold_shiver/meshes/...         (OAR cold animations from Shiver Alpha) - optional
+  warm_clothing/...              (KID warm clothing tags + readme)       - optional
 """
 import sys
 import zipfile
@@ -53,6 +54,21 @@ Skip this if you are near your animation limit.</description>
             </plugin>
           </plugins>
         </group>
+        <group name="Warm Clothing" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Warm Clothing Tags (KID)">
+              <description>Cloaks and fur hoods keep the people around you warmer: tagged clothing holds an NPC's cold off by one step, fur, pelt and bear cloaks by two. It applies to how their cold is described to the AI (their cloak is mentioned while you are Chilly or worse), their frost look, who needs warming, and the Cold Shiver animations. Your own warmth is Frostfall's, unchanged.
+
+Requires Keyword Item Distributor (KID). A single _KID.ini, no game plugin, safe to add or remove at any time. The readme beside it explains how to tag other clothing.</description>
+              <files>
+                <folder source="warm_clothing" destination="" />
+              </files>
+              <typeDescriptor>
+                <type name="Optional" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
       </optionalFileGroups>
     </installStep>
   </installSteps>
@@ -81,6 +97,8 @@ for f in plugin_dir.rglob("*"):
     if f.is_file():
         core_files["SKSE/Plugins/SkyrimNet/external/nosimo.frostfall_awareness/" + f.relative_to(plugin_dir).as_posix()] = f
 
+warm_files = {f.name: f for f in (root / "warm_clothing").iterdir() if f.is_file()}
+
 anim_root = root / "animations"
 anim_files = {f.relative_to(anim_root).as_posix(): f for f in anim_root.rglob("*") if f.is_file()}
 
@@ -94,5 +112,7 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     anim_oar = "cold_shiver/meshes/actors/character/animations/OpenAnimationReplacer/Frostfall Awareness/"
     z.writestr(anim_oar + "Cold_Shiver_CREDITS.txt", SHIVER_NOTICE)
     z.write(root / "LICENSE", anim_oar + "Frostfall_Awareness_LICENSE.txt")
+    for arc, src in sorted(warm_files.items()):
+        z.write(src, "warm_clothing/" + arc)
 
-print(f"{out}: {len(core_files)} core files, {len(anim_files) + 2} animation files")
+print(f"{out}: {len(core_files)} core files, {len(anim_files) + 2} animation files, {len(warm_files)} warm clothing files")

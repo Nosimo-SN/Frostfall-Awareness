@@ -1,6 +1,6 @@
 {
     "name": "Cold Shiver",
-    "description": "Shivering idle and walk while cold. The player shivers from Frostfall's Very Cold on; NPCs outdoors shiver while the player is at least Chilly and the air is cold enough for what they wear: revealing clothing (A.N.D.) below 1 (below 6 in rain), anyone below -9, and 50+ frost resistance one band colder. Vampires and the undead never shiver. Animations: (DMC) Shiver Alpha by distar66, GPL v3.",
+    "description": "Shivering idle and walk while cold. The player shivers from Frostfall's Very Cold on; NPCs outdoors shiver while the player is at least Chilly and the air is cold enough for what they wear: revealing clothing (A.N.D.) below 1 (below 6 in rain), anyone below -9, and 50+ frost resistance one band colder. Clothing tagged as warm (FFA_WarmClothing, FFA_VeryWarmClothing) holds the cold off one or two bands. Vampires and the undead never shiver. Animations: (DMC) Shiver Alpha by distar66, GPL v3.",
     "priority": 90000100,
     "interruptible": true,
     "conditions": [
@@ -179,117 +179,19 @@
                                     "requiredVersion": "1.0.0.0",
                                     "Conditions": [
                                         {
-                                            "condition": "OR",
+                                            "condition": "IsWornHasKeyword",
                                             "requiredVersion": "1.0.0.0",
-                                            "Conditions": [
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "831"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "832"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "833"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "82F"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "834"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "830"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "82E"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "835"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                }
-                                            ]
+                                            "negated": true,
+                                            "Keyword": {
+                                                "editorID": "FFA_WarmClothing"
+                                            }
                                         },
                                         {
-                                            "condition": "CompareValues",
+                                            "condition": "IsWornHasKeyword",
                                             "requiredVersion": "1.0.0.0",
-                                            "Value A": {
-                                                "actorValue": 43,
-                                                "actorValueType": "Value"
-                                            },
-                                            "Comparison": "<",
-                                            "Value B": {
-                                                "value": 50.0
+                                            "negated": true,
+                                            "Keyword": {
+                                                "editorID": "FFA_VeryWarmClothing"
                                             }
                                         },
                                         {
@@ -297,28 +199,308 @@
                                             "requiredVersion": "1.0.0.0",
                                             "Conditions": [
                                                 {
-                                                    "condition": "CompareValues",
+                                                    "condition": "AND",
                                                     "requiredVersion": "1.0.0.0",
-                                                    "Value A": {
-                                                        "form": {
-                                                            "pluginName": "Update.esm",
-                                                            "formID": "CC0E07"
+                                                    "Conditions": [
+                                                        {
+                                                            "condition": "OR",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Conditions": [
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "831"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "832"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "833"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "82F"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "834"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "830"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "82E"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "835"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "condition": "CompareValues",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Value A": {
+                                                                "actorValue": 43,
+                                                                "actorValueType": "Value"
+                                                            },
+                                                            "Comparison": "<",
+                                                            "Value B": {
+                                                                "value": 50.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "condition": "OR",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Conditions": [
+                                                                {
+                                                                    "condition": "CompareValues",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Value A": {
+                                                                        "form": {
+                                                                            "pluginName": "Update.esm",
+                                                                            "formID": "CC0E07"
+                                                                        }
+                                                                    },
+                                                                    "Comparison": "<",
+                                                                    "Value B": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "AND",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Conditions": [
+                                                                        {
+                                                                            "condition": "CurrentWeatherHasFlag",
+                                                                            "requiredVersion": "1.2.0.0",
+                                                                            "Flag": {
+                                                                                "value": 2.0
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "condition": "CompareValues",
+                                                                            "requiredVersion": "1.0.0.0",
+                                                                            "Value A": {
+                                                                                "form": {
+                                                                                    "pluginName": "Update.esm",
+                                                                                    "formID": "CC0E07"
+                                                                                }
+                                                                            },
+                                                                            "Comparison": "<",
+                                                                            "Value B": {
+                                                                                "value": 6.0
+                                                                            }
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
                                                         }
-                                                    },
-                                                    "Comparison": "<",
-                                                    "Value B": {
-                                                        "value": 1.0
-                                                    }
+                                                    ]
                                                 },
                                                 {
                                                     "condition": "AND",
                                                     "requiredVersion": "1.0.0.0",
                                                     "Conditions": [
                                                         {
-                                                            "condition": "CurrentWeatherHasFlag",
-                                                            "requiredVersion": "1.2.0.0",
-                                                            "Flag": {
-                                                                "value": 2.0
+                                                            "condition": "OR",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Conditions": [
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "831"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "832"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "833"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "82F"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "834"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "830"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "82E"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "835"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "condition": "CompareValues",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Value A": {
+                                                                "form": {
+                                                                    "pluginName": "Update.esm",
+                                                                    "formID": "CC0E07"
+                                                                }
+                                                            },
+                                                            "Comparison": "<",
+                                                            "Value B": {
+                                                                "value": -9.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "condition": "AND",
+                                                    "requiredVersion": "1.0.0.0",
+                                                    "Conditions": [
+                                                        {
+                                                            "condition": "CompareValues",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Value A": {
+                                                                "actorValue": 43,
+                                                                "actorValueType": "Value"
+                                                            },
+                                                            "Comparison": "<",
+                                                            "Value B": {
+                                                                "value": 50.0
                                                             }
                                                         },
                                                         {
@@ -332,7 +514,369 @@
                                                             },
                                                             "Comparison": "<",
                                                             "Value B": {
-                                                                "value": 6.0
+                                                                "value": -9.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "condition": "CompareValues",
+                                                    "requiredVersion": "1.0.0.0",
+                                                    "Value A": {
+                                                        "form": {
+                                                            "pluginName": "Update.esm",
+                                                            "formID": "CC0E07"
+                                                        }
+                                                    },
+                                                    "Comparison": "<",
+                                                    "Value B": {
+                                                        "value": -14.0
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "condition": "AND",
+                                    "requiredVersion": "1.0.0.0",
+                                    "Conditions": [
+                                        {
+                                            "condition": "IsWornHasKeyword",
+                                            "requiredVersion": "1.0.0.0",
+                                            "Keyword": {
+                                                "editorID": "FFA_WarmClothing"
+                                            }
+                                        },
+                                        {
+                                            "condition": "IsWornHasKeyword",
+                                            "requiredVersion": "1.0.0.0",
+                                            "negated": true,
+                                            "Keyword": {
+                                                "editorID": "FFA_VeryWarmClothing"
+                                            }
+                                        },
+                                        {
+                                            "condition": "OR",
+                                            "requiredVersion": "1.0.0.0",
+                                            "Conditions": [
+                                                {
+                                                    "condition": "AND",
+                                                    "requiredVersion": "1.0.0.0",
+                                                    "Conditions": [
+                                                        {
+                                                            "condition": "OR",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Conditions": [
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "831"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "832"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "833"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "82F"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "834"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "830"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "82E"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "835"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "condition": "CompareValues",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Value A": {
+                                                                "actorValue": 43,
+                                                                "actorValueType": "Value"
+                                                            },
+                                                            "Comparison": "<",
+                                                            "Value B": {
+                                                                "value": 50.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "condition": "OR",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Conditions": [
+                                                                {
+                                                                    "condition": "CompareValues",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Value A": {
+                                                                        "form": {
+                                                                            "pluginName": "Update.esm",
+                                                                            "formID": "CC0E07"
+                                                                        }
+                                                                    },
+                                                                    "Comparison": "<",
+                                                                    "Value B": {
+                                                                        "value": -4.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "AND",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Conditions": [
+                                                                        {
+                                                                            "condition": "CurrentWeatherHasFlag",
+                                                                            "requiredVersion": "1.2.0.0",
+                                                                            "Flag": {
+                                                                                "value": 2.0
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "condition": "CompareValues",
+                                                                            "requiredVersion": "1.0.0.0",
+                                                                            "Value A": {
+                                                                                "form": {
+                                                                                    "pluginName": "Update.esm",
+                                                                                    "formID": "CC0E07"
+                                                                                }
+                                                                            },
+                                                                            "Comparison": "<",
+                                                                            "Value B": {
+                                                                                "value": 1.0
+                                                                            }
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "condition": "AND",
+                                                    "requiredVersion": "1.0.0.0",
+                                                    "Conditions": [
+                                                        {
+                                                            "condition": "OR",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Conditions": [
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "831"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "832"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "833"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "82F"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "834"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "830"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "82E"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "835"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "condition": "CompareValues",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Value A": {
+                                                                "form": {
+                                                                    "pluginName": "Update.esm",
+                                                                    "formID": "CC0E07"
+                                                                }
+                                                            },
+                                                            "Comparison": "<",
+                                                            "Value B": {
+                                                                "value": -14.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "condition": "AND",
+                                                    "requiredVersion": "1.0.0.0",
+                                                    "Conditions": [
+                                                        {
+                                                            "condition": "CompareValues",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Value A": {
+                                                                "actorValue": 43,
+                                                                "actorValueType": "Value"
+                                                            },
+                                                            "Comparison": "<",
+                                                            "Value B": {
+                                                                "value": 50.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "condition": "CompareValues",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Value A": {
+                                                                "form": {
+                                                                    "pluginName": "Update.esm",
+                                                                    "formID": "CC0E07"
+                                                                }
+                                                            },
+                                                            "Comparison": "<",
+                                                            "Value B": {
+                                                                "value": -14.0
                                                             }
                                                         }
                                                     ]
@@ -346,168 +890,186 @@
                                     "requiredVersion": "1.0.0.0",
                                     "Conditions": [
                                         {
+                                            "condition": "IsWornHasKeyword",
+                                            "requiredVersion": "1.0.0.0",
+                                            "Keyword": {
+                                                "editorID": "FFA_VeryWarmClothing"
+                                            }
+                                        },
+                                        {
                                             "condition": "OR",
                                             "requiredVersion": "1.0.0.0",
                                             "Conditions": [
                                                 {
-                                                    "condition": "FactionRank",
+                                                    "condition": "AND",
                                                     "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "831"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "832"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "833"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "82F"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "834"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "830"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "82E"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "condition": "FactionRank",
-                                                    "requiredVersion": "1.0.0.0",
-                                                    "Faction": {
-                                                        "pluginName": "Advanced Nudity Detection.esp",
-                                                        "formID": "835"
-                                                    },
-                                                    "Comparison": "==",
-                                                    "Numeric value": {
-                                                        "value": 1.0
-                                                    }
+                                                    "Conditions": [
+                                                        {
+                                                            "condition": "OR",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Conditions": [
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "831"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "832"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "833"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "82F"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "834"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "830"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "82E"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "FactionRank",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Faction": {
+                                                                        "pluginName": "Advanced Nudity Detection.esp",
+                                                                        "formID": "835"
+                                                                    },
+                                                                    "Comparison": "==",
+                                                                    "Numeric value": {
+                                                                        "value": 1.0
+                                                                    }
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "condition": "CompareValues",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Value A": {
+                                                                "actorValue": 43,
+                                                                "actorValueType": "Value"
+                                                            },
+                                                            "Comparison": "<",
+                                                            "Value B": {
+                                                                "value": 50.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "condition": "OR",
+                                                            "requiredVersion": "1.0.0.0",
+                                                            "Conditions": [
+                                                                {
+                                                                    "condition": "CompareValues",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Value A": {
+                                                                        "form": {
+                                                                            "pluginName": "Update.esm",
+                                                                            "formID": "CC0E07"
+                                                                        }
+                                                                    },
+                                                                    "Comparison": "<",
+                                                                    "Value B": {
+                                                                        "value": -9.0
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "condition": "AND",
+                                                                    "requiredVersion": "1.0.0.0",
+                                                                    "Conditions": [
+                                                                        {
+                                                                            "condition": "CurrentWeatherHasFlag",
+                                                                            "requiredVersion": "1.2.0.0",
+                                                                            "Flag": {
+                                                                                "value": 2.0
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "condition": "CompareValues",
+                                                                            "requiredVersion": "1.0.0.0",
+                                                                            "Value A": {
+                                                                                "form": {
+                                                                                    "pluginName": "Update.esm",
+                                                                                    "formID": "CC0E07"
+                                                                                }
+                                                                            },
+                                                                            "Comparison": "<",
+                                                                            "Value B": {
+                                                                                "value": -4.0
+                                                                            }
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
                                                 }
                                             ]
-                                        },
-                                        {
-                                            "condition": "CompareValues",
-                                            "requiredVersion": "1.0.0.0",
-                                            "Value A": {
-                                                "form": {
-                                                    "pluginName": "Update.esm",
-                                                    "formID": "CC0E07"
-                                                }
-                                            },
-                                            "Comparison": "<",
-                                            "Value B": {
-                                                "value": -9.0
-                                            }
                                         }
                                     ]
-                                },
-                                {
-                                    "condition": "AND",
-                                    "requiredVersion": "1.0.0.0",
-                                    "Conditions": [
-                                        {
-                                            "condition": "CompareValues",
-                                            "requiredVersion": "1.0.0.0",
-                                            "Value A": {
-                                                "actorValue": 43,
-                                                "actorValueType": "Value"
-                                            },
-                                            "Comparison": "<",
-                                            "Value B": {
-                                                "value": 50.0
-                                            }
-                                        },
-                                        {
-                                            "condition": "CompareValues",
-                                            "requiredVersion": "1.0.0.0",
-                                            "Value A": {
-                                                "form": {
-                                                    "pluginName": "Update.esm",
-                                                    "formID": "CC0E07"
-                                                }
-                                            },
-                                            "Comparison": "<",
-                                            "Value B": {
-                                                "value": -9.0
-                                            }
-                                        }
-                                    ]
-                                },
-                                {
-                                    "condition": "CompareValues",
-                                    "requiredVersion": "1.0.0.0",
-                                    "Value A": {
-                                        "form": {
-                                            "pluginName": "Update.esm",
-                                            "formID": "CC0E07"
-                                        }
-                                    },
-                                    "Comparison": "<",
-                                    "Value B": {
-                                        "value": -14.0
-                                    }
                                 }
                             ]
                         }

@@ -85,6 +85,35 @@ def revealing():
     ])
 
 
+# Weathersense air tiers: tier n is air below these bounds (1 chilly < 6, 2 cold < 1, 3 biting < -4, 4 bone-chilling
+# < -9, 5 frigid < -14). Nothing is colder than tier 5.
+AIR_BELOW = {1: 6, 2: 1, 3: -4, 4: -9, 5: -14}
+
+
+def tier_at_least(n):
+    return air("<", AIR_BELOW[n]) if n in AIR_BELOW else None
+
+
+def npc_cold(warmth):
+    """Air cold enough for an NPC wearing clothing that holds off `warmth` steps (the DLL's NpcFeelsCold at shift 0):
+    revealing clothing from tier 2 (tier 1 in rain), anyone from tier 4, 50+ frost resistance one tier later."""
+    branches = []
+    if wet := tier_at_least(1 + warmth):
+        dry = tier_at_least(2 + warmth)
+        in_rain = multi("AND", rainy(), wet)
+        branches.append(multi("AND", revealing(), frost_resist("<", 50), multi("OR", dry, in_rain) if dry else in_rain))
+    if t := tier_at_least(4 + warmth):
+        branches.append(multi("AND", revealing(), t))
+        branches.append(multi("AND", frost_resist("<", 50), t))
+    if t := tier_at_least(5 + warmth):
+        branches.append(t)
+    return multi("OR", *branches)
+
+
+def worn(keyword, negated=False):  # keywords the optional Warm Clothing KID file adds (created at runtime by KID)
+    return cond("IsWornHasKeyword", negated, Keyword={"editorID": keyword})
+
+
 player_branch = multi("AND",
     is_player(),
     exposure_level(">=", 3),  # Very Cold or worse
@@ -106,11 +135,11 @@ npc_branch = multi("AND",
     cond("IsActorBase", negated=True, **{"Actor base": form("Dawnguard.esm", "3B8B")}),  # Valerica
     cond("IsInInterior", negated=True),
     exposure_level(">=", 2),
+    # Warm clothing (FFA_WarmClothing / FFA_VeryWarmClothing) holds the cold off by one or two tiers.
     multi("OR",
-        multi("AND", revealing(), frost_resist("<", 50), multi("OR", air("<", 1), multi("AND", rainy(), air("<", 6)))),
-        multi("AND", revealing(), air("<", -9)),
-        multi("AND", frost_resist("<", 50), air("<", -9)),
-        air("<", -14),
+        multi("AND", worn("FFA_WarmClothing", True), worn("FFA_VeryWarmClothing", True), npc_cold(0)),
+        multi("AND", worn("FFA_WarmClothing"), worn("FFA_VeryWarmClothing", True), npc_cold(1)),
+        multi("AND", worn("FFA_VeryWarmClothing"), npc_cold(2)),
     ),
 )
 
@@ -119,7 +148,8 @@ submod = {
     "description": (
         "Shivering idle and walk while cold. The player shivers from Frostfall's Very Cold on; NPCs outdoors shiver "
         "while the player is at least Chilly and the air is cold enough for what they wear: revealing clothing "
-        "(A.N.D.) below 1 (below 6 in rain), anyone below -9, and 50+ frost resistance one band colder. Vampires and the undead never shiver. "
+        "(A.N.D.) below 1 (below 6 in rain), anyone below -9, and 50+ frost resistance one band colder. Clothing tagged as warm "
+        "(FFA_WarmClothing, FFA_VeryWarmClothing) holds the cold off one or two bands. Vampires and the undead never shiver. "
         "Animations: (DMC) Shiver Alpha by distar66, GPL v3."
     ),
     "priority": PRIORITY,

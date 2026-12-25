@@ -1230,6 +1230,35 @@ namespace
 		return nullptr;
 	}
 
+	// Warm clothing (keywords a KID file adds; the optional Warm Clothing pick ships one) holds an NPC's cold off by
+	// one step (FFA_WarmClothing) or two (FFA_VeryWarmClothing). The warmest worn item counts, not a sum.
+	struct ClothingWarmth
+	{
+		int         steps{ 0 };
+		std::string item;
+	};
+
+	ClothingWarmth WornWarmth(RE::Actor* a_actor)
+	{
+		ClothingWarmth best;
+		if (!a_actor) {
+			return best;
+		}
+		std::unordered_set<RE::TESObjectARMO*> seen;
+		for (std::uint32_t bit = 0; bit < 32; ++bit) {
+			const auto armor = a_actor->GetWornArmor(static_cast<RE::BGSBipedObjectForm::BipedObjectSlot>(1u << bit));
+			if (!armor || !seen.insert(armor).second) {
+				continue;
+			}
+			const int steps = armor->HasKeywordString("FFA_VeryWarmClothing") ? 2 : armor->HasKeywordString("FFA_WarmClothing") ? 1 : 0;
+			if (steps > best.steps) {
+				const auto name = armor->GetName();
+				best = { steps, name && *name ? name : "warm clothing" };
+			}
+		}
+		return best;
+	}
+
 	// The Cold Shiver OAR conditions, NPC branch, by air tier (Weathersense: 1 chilly < 6, 2 cold < 1,
 	// 3 biting < -4, 4 bone-chilling < -9, 5 frigid < -14). Revealing clothing feels it from tier 2 (tier 1 in
 	// rain), anyone from tier 4; 50+ frost resistance holds off revealing to 4 and everyone else to 5. The cold
@@ -1287,12 +1316,13 @@ namespace
 					warmers.push_back(actor);
 				}
 				const bool revealing = IsRevealing(actor);
-				if (ColdImmunity(actor, a_settings) || !NpcFeelsCold(actor, air, rain, revealing, a_settings.coldShift) ||
+				const int  warmth = WornWarmth(actor).steps;
+				if (ColdImmunity(actor, a_settings) || !NpcFeelsCold(actor, air, rain, revealing, a_settings.coldShift - warmth) ||
 					RecentlyWarmed(actor->GetFormID(), now)) {
 					continue;
 				}
 				cold.push_back(actor);
-				const int npcLevel = (std::min)(level + (revealing ? 1 : 0), 6);
+				const int npcLevel = (std::min)(level + (revealing ? 1 : 0) - warmth, 6);
 				if (a_settings.npcFrost && level >= 3 && npcLevel >= 4) {
 					wanted.emplace(actor->GetFormID(), std::pair{ actor, npcLevel >= 5 ? g_forms.frostShader : g_forms.frostShaderLower });
 				}
@@ -1593,15 +1623,21 @@ namespace
 			return;
 		}
 		const bool shift = PublicRegisterDecorator("frostfall_npc_cold_shift",
-			"Frostfall Awareness: the NPC cold shift setting in whole steps, -2 (hardier) to 2 (feel the cold sooner).",
-			[](RE::Actor*) { return std::to_string(SnapshotSettings().coldShift); });
+			"Frostfall Awareness: how readily this NPC feels the cold, in whole steps: the NPC cold shift setting (-2 hardier to 2 sooner) less 1 or 2 for warm clothing.",
+			[](RE::Actor* a_actor) { return std::to_string(SnapshotSettings().coldShift - WornWarmth(a_actor).steps); });
+		const bool warm = PublicRegisterDecorator("frostfall_warm_clothing",
+			"Frostfall Awareness: the name of the warmest item this actor wears that is tagged as warm clothing (FFA_WarmClothing / FFA_VeryWarmClothing), otherwise empty.",
+			[](RE::Actor* a_actor) { return WornWarmth(a_actor).item; });
+		const bool warmSteps = PublicRegisterDecorator("frostfall_clothing_warmth",
+			"Frostfall Awareness: steps of cold this actor's warm clothing holds off: 2 (FFA_VeryWarmClothing), 1 (FFA_WarmClothing) or 0.",
+			[](RE::Actor* a_actor) { return std::to_string(WornWarmth(a_actor).steps); });
 		const bool immune = PublicRegisterDecorator("frostfall_cold_immune",
 			"Frostfall Awareness: \"vampire\" or \"undead\" when this actor doesn't feel the cold under the current settings, otherwise empty.",
 			[](RE::Actor* a_actor) -> std::string {
 				const auto why = a_actor ? ColdImmunity(a_actor, SnapshotSettings()) : nullptr;
 				return why ? why : "";
 			});
-		logs::info("Prompt decorators {}", shift && immune ? "registered" : "NOT registered");
+		logs::info("Prompt decorators {}", shift && immune && warm && warmSteps ? "registered" : "NOT registered");
 	}
 
 	void RegisterWarmOtherDecorator()
@@ -2246,6 +2282,49 @@ namespace
 		logs::info("Heat sources: {} same-model copies of known fires added to Campfire's lists", added);
 	}
 
+	// The warm clothing keywords have no plugin. KID would create them, but only after Open Animation Replacer has read
+	// the Cold Shiver conditions, and OAR never finds a keyword that did not exist by then. So create them first: this
+	// runs in kDataLoaded, which SKSE sends to plugins in load (file name) order, ahead of both. OAR scans the keyword
+	// array; KID looks in the editor ID map, so the keyword has to be in both or KID would make a second one.
+	void CreateWarmthKeywords()
+	{
+		const auto dataHandler = RE::TESDataHandler::GetSingleton();
+		const auto factory = RE::IFormFactory::GetConcreteFormFactoryByType<RE::BGSKeyword>();
+		if (!dataHandler || !factory) {
+			logs::warn("Warm clothing keywords: no form factory");
+			return;
+		}
+		auto& keywords = dataHandler->GetFormArray<RE::BGSKeyword>();
+		for (const auto name : { "FFA_WarmClothing", "FFA_VeryWarmClothing" }) {
+			RE::BGSKeyword* keyword = nullptr;
+			for (const auto existing : keywords) {
+				if (existing && existing->formEditorID == name) {
+					keyword = existing;
+					break;
+				}
+			}
+			const bool found = keyword != nullptr;
+			if (!found) {
+				keyword = factory->Create();
+				if (!keyword) {
+					logs::warn("Warm clothing keyword {} could not be created", name);
+					continue;
+				}
+				keyword->formEditorID = name;
+				keywords.push_back(keyword);
+			}
+			if (!RE::TESForm::LookupByEditorID(name)) {
+				const auto& [map, lock] = RE::TESForm::GetAllFormsByEditorID();
+				const RE::BSWriteLockGuard guard{ lock };
+				if (map) {
+					map->insert({ RE::BSFixedString(name), keyword });
+				}
+			}
+			logs::info("Warm clothing keyword {} [{:08X}] {}, lookup {}", name, keyword->GetFormID(), found ? "already present" : "created",
+				RE::TESForm::LookupByEditorID(name) == keyword ? "ok" : "FAILED");
+		}
+	}
+
 	void ConnectSkyrimNet()
 	{
 		if (!FindFunctions() || !PublicGetVersion) {
@@ -2287,6 +2366,7 @@ namespace
 	{
 		switch (a_msg->type) {
 		case SKSE::MessagingInterface::kDataLoaded:
+			CreateWarmthKeywords();
 			ResolveForms();
 			ConnectSkyrimNet();
 			ConnectSeverActions();

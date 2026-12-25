@@ -21,6 +21,7 @@ It has three parts, installed together by a FOMOD:
 - SkyrimNet Beta 28 or later (Beta 29 keeps an action's target when the NPC adds a thought after it,
   which helps *Warm Each Other*)
 - For the Cold Shiver animations: [Open Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/92109)
+- For the Warm Clothing tags: Keyword Item Distributor (KID)
 
 Optional, picked up when present: [Advanced Nudity Detection](https://www.nexusmods.com/skyrimspecialedition/mods/165289)
 (revealing clothing counts as bare to the cold), SeverActions (its followers count as rescuers, and its own
@@ -32,6 +33,9 @@ Install the archive with your mod manager and pick the options in the installer.
 removing the mod is safe. If another mod already gives you cold animations (shivering idles or cold
 walks, such as (DMC) Shiver Alpha), use either those or the Cold Shiver option, not both: Open Animation
 Replacer plays one animation at a time, picked by priority, so the two would compete.
+
+Updating from 1.0.x: replace the old version instead of merging into it. A SkyrimNet prompt file moved, and a
+leftover copy would tell everyone the air temperature twice.
 
 ## What it does
 
@@ -79,6 +83,12 @@ seconds.
 **Vampires and the undead** (Serana until she is cured) feel no cold and have no body heat to share, by default; each has its own switch. **NPC Cold Shift** makes NPCs
 hardier or quicker to feel the cold by whole steps.
 
+**Warm Clothing** (optional, needs KID). A `_KID.ini` tags cloaks and fur hoods as warm clothing
+(`FFA_WarmClothing`, one step) and fur, pelt and bear cloaks as very warm (`FFA_VeryWarmClothing`, two). An NPC
+wearing one feels the cold that much later: in how the AI hears about them (their cloak is named while you are
+Chilly or worse), their frost look, who needs warming and the shiver animations. A readme beside the INI shows
+how to tag other clothing; no game plugin is involved.
+
 **Cold Shiver** (optional). You shiver from Frostfall's Very Cold on; NPCs outdoors shiver while you are at
 least Chilly and the air is cold enough for what they wear. Open Animation Replacer can't read SkyrimNet
 settings, so the animations always leave out vampires and the undead and ignore the cold shift. Children
@@ -104,7 +114,7 @@ cd Frostfall-Awareness
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows-static-md
 cmake --build build
-python tools/package.py . 1.0.2
+python tools/package.py . 1.1.0
 ```
 
 Run the CMake commands from a VS 2022 x64 developer prompt. `tools/package.py` writes the FOMOD archive to

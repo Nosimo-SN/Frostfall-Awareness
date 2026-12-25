@@ -1,4 +1,13 @@
+# version, label, summary, category, risk, group and exclusive (and slot, kind, infer below) are for SkyrimNet 1.5
+# and later (Actions v2). Older versions go by name, description and parameterMapping.
+version: 2
 name: FrostfallWarmEachOther
+label: warm a cold companion
+summary: "Hold a cold person nearby, not {{ player.name }}, close right now to warm them with your own body."
+category: expression
+risk: normal
+group: frostfall_warming
+exclusive: true
 description: "Use when the speaker means, in this line, to warm another person close by who is feeling the cold (not {{ player.name }}) with their own body: holding them close, wrapping them in their arms or cloak, sharing body heat. target is that person."
 # Frostfall tracks only the player, so this is the gesture alone: the Frostfall_Awareness DLL plays the hug and
 # the warm glow and keeps the frost off both of them for a while. The call itself borrows SkyrimNet's own
@@ -13,6 +22,9 @@ parameterMapping:
     description: The person sharing their warmth
   - type: dynamic
     name: target
+    slot: target
+    kind: actor
+    infer: true
     description: The cold person being warmed (not {{ player.name }})
 enabled: true
 eligibilityRules:

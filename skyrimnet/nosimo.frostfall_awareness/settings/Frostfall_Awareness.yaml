@@ -1,6 +1,6 @@
 plugin:
   name: "Frostfall Awareness"
-  version: "1.0.2"
+  version: "1.1.0"
   description: >-
     Turns Frostfall's cold into something the people around you notice. While Frostfall applies its
     exposure or frostbite penalties to you, the Frostfall_Awareness SKSE plugin posts a short narration
@@ -340,7 +340,7 @@ schema:
     - name: "NPC Cold Shift"
       path: "npc.cold_shift"
       type: "int"
-      description: "How readily NPCs feel the cold, in whole steps of air temperature: -2 = much hardier, 0 = default, +2 = they feel it much sooner. Applies to how NPCs are described to the AI, their frost look and who can be warmed; the optional Cold Shiver animations keep the default."
+      description: "How readily NPCs feel the cold, in whole steps of air temperature: -2 = much hardier, 0 = default, +2 = they feel it much sooner. Applies to how NPCs are described to the AI, their frost look and who can be warmed; the optional Cold Shiver animations keep the default. Clothing tagged as warm (the optional Warm Clothing tags) adds one or two steps of hardiness on top, per person."
       defaultValue: 0
       min: -2
       max: 2

@@ -1,4 +1,13 @@
+# version, label, summary, category, risk, group and exclusive are for SkyrimNet 1.5
+# and later (Actions v2). Older versions go by name, description and parameterMapping.
+version: 2
 name: FrostfallShareBodyHeat
+label: share body heat
+summary: "Hold {{ player.name }} close right now to warm them with your own body."
+category: expression
+risk: normal
+group: frostfall_warming
+exclusive: true
 description: "Use when {{ player.name }} is suffering from the cold and the speaker means, in this line, to warm {{ player.name }} with their own body: holding them close, wrapping them in their arms or cloak, sharing body heat. It warms {{ player.name }} a little; only a fire or shelter can make them truly warm again."
 # Frostfall's own exposure function: ModExposure(float amount, float limit) on the exposure system quest.
 # A negative amount warms; limit stops the change at that exposure (40 = the start of Chilly), so body heat

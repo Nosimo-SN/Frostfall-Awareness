@@ -46,7 +46,7 @@ def field(name, path, typ, desc, default, cat, bounds=None):
 
 w("plugin:")
 w('  name: "Frostfall Awareness"')
-w('  version: "1.0.2"')
+w('  version: "1.1.0"')
 w("  description: >-")
 w("    Turns Frostfall's cold into something the people around you notice. While Frostfall applies its")
 w("    exposure or frostbite penalties to you, the Frostfall_Awareness SKSE plugin posts a short narration")
@@ -123,7 +123,7 @@ field("Frost On NPCs", "frost.npc_shader", "bool",
       True, "NPC Frost")
 w("    # --- NPC Cold ---------------------------------------------------------------------------------")
 field("NPC Cold Shift", "npc.cold_shift", "int",
-      "How readily NPCs feel the cold, in whole steps of air temperature: -2 = much hardier, 0 = default, +2 = they feel it much sooner. Applies to how NPCs are described to the AI, their frost look and who can be warmed; the optional Cold Shiver animations keep the default.",
+      "How readily NPCs feel the cold, in whole steps of air temperature: -2 = much hardier, 0 = default, +2 = they feel it much sooner. Applies to how NPCs are described to the AI, their frost look and who can be warmed; the optional Cold Shiver animations keep the default. Clothing tagged as warm (the optional Warm Clothing tags) adds one or two steps of hardiness on top, per person.",
       0, "NPC Cold", (-2, 2))
 field("Vampires Feel No Cold", "npc.vampires_immune", "bool",
       "Vampire NPCs (Serana until she is cured, Valerica, anyone with the Vampire keyword or in a vampire faction, vampire followers) are never described as cold, never frost over and are never in need of warming, and with no body heat of their own they never offer to share it (Share Body Heat, Warm Each Other). The optional Cold Shiver animations always leave vampires out.",
